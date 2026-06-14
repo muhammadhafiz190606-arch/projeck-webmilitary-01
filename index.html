@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WARTECH | Modern Military News</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Orbitron',sans-serif;
+      background:#050505;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar{
+      width:10px;
+    }
+
+    ::-webkit-scrollbar-thumb{
+      background:#00ff88;
+      border-radius:10px;
+    }
+
+    /* NAVBAR */
+    nav{
+      position:fixed;
+      width:100%;
+      top:0;
+      left:0;
+      z-index:999;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(0,0,0,0.5);
+      backdrop-filter:blur(8px);
+      border-bottom:1px solid rgba(0,255,136,0.2);
+    }
+
+    nav h1{
+      color:#00ff88;
+      font-size:28px;
+      text-shadow:0 0 10px #00ff88;
+    }
+
+    nav ul{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      transition:0.3s;
+      font-size:14px;
+    }
+
+    nav ul li a:hover{
+      color:#00ff88;
+      text-shadow:0 0 10px #00ff88;
+    }
+
+    /* HERO */
+    .hero{
+      height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.8)),
+      url('https://images.unsplash.com/photo-1517976487492-576ea6b2936d?q=80&w=1600&auto=format&fit=crop') center/cover;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .radar{
+      position:absolute;
+      width:700px;
+      height:700px;
+      border-radius:50%;
+      border:2px solid rgba(0,255,136,0.1);
+      animation:radarRotate 10s linear infinite;
+    }
+
+    .radar::before{
+      content:'';
+      position:absolute;
+      width:50%;
+      height:2px;
+      background:#00ff88;
+      top:50%;
+      left:50%;
+      transform-origin:left;
+      box-shadow:0 0 20px #00ff88;
+    }
+
+    @keyframes radarRotate{
+      from{
+        transform:rotate(0deg);
+      }
+      to{
+        transform:rotate(360deg);
+      }
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:10;
+    }
+
+    .hero h2{
+      font-size:70px;
+      color:#00ff88;
+      text-shadow:0 0 20px #00ff88;
+      margin-bottom:20px;
+    }
+
+    .hero p{
+      max-width:800px;
+      margin:auto;
+      font-size:18px;
+      line-height:1.8;
+      color:#ddd;
+    }
+
+    .hero-buttons{
+      margin-top:35px;
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .hero-buttons a{
+      padding:14px 30px;
+      text-decoration:none;
+      color:white;
+      border:2px solid #00ff88;
+      transition:0.4s;
+      border-radius:5px;
+    }
+
+    .hero-buttons a:hover{
+      background:#00ff88;
+      color:black;
+      box-shadow:0 0 20px #00ff88;
+    }
+
+    /* SECTION */
+    section{
+      padding:100px 8%;
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .title h2{
+      font-size:45px;
+      color:#00ff88;
+      margin-bottom:10px;
+    }
+
+    .title p{
+      color:#aaa;
+    }
+
+    /* CARDS */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:#111;
+      border:1px solid rgba(0,255,136,0.2);
+      overflow:hidden;
+      transition:0.4s;
+      position:relative;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 25px rgba(0,255,136,0.4);
+    }
+
+    .card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:20px;
+    }
+
+    .card-content h3{
+      margin-bottom:15px;
+      color:#00ff88;
+    }
+
+    .card-content p{
+      color:#ccc;
+      line-height:1.7;
+      font-size:14px;
+    }
+
+    .card-content button{
+      margin-top:20px;
+      padding:10px 20px;
+      border:none;
+      background:#00ff88;
+      color:black;
+      cursor:pointer;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .card-content button:hover{
+      box-shadow:0 0 20px #00ff88;
+    }
+
+    /* VIDEO SECTION */
+    .video-section{
+      background:
+      linear-gradient(rgba(0,0,0,0.8),rgba(0,0,0,0.9)),
+      url('https://images.unsplash.com/photo-1508615070457-7baeba4003ab?q=80&w=1600&auto=format&fit=crop') center/cover fixed;
+    }
+
+    .videos{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    iframe{
+      width:100%;
+      height:220px;
+      border:none;
+      border:2px solid #00ff88;
+    }
+
+    /* RANKING */
+    .ranking{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .rank-box{
+      background:#101010;
+      padding:30px;
+      border-left:5px solid #00ff88;
+    }
+
+    .rank-box h3{
+      color:#00ff88;
+      margin-bottom:20px;
+    }
+
+    .rank-box ol li{
+      margin-bottom:15px;
+      color:#ddd;
+    }
+
+    /* FOOTER */
+    footer{
+      background:#000;
+      text-align:center;
+      padding:40px;
+      border-top:1px solid rgba(0,255,136,0.2);
+    }
+
+    footer h2{
+      color:#00ff88;
+      margin-bottom:10px;
+    }
+
+    footer p{
+      color:#888;
+      font-size:14px;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        gap:15px;
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero h2{
+        font-size:40px;
+      }
+
+      .hero p{
+        font-size:15px;
+      }
+
+      .title h2{
+        font-size:35px;
+      }
+
+      .radar{
+        width:400px;
+        height:400px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <h1>WARTECH</h1>
+
+    <ul>
+      <li><a href="#news">News</a></li>
+      <li><a href="#ranking">Ranking</a></li>
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#forces">Forces</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="radar"></div>
+
+    <div class="hero-content">
+      <h2>MODERN MILITARY NEWS</h2>
+
+      <p>
+        Explore the world of modern warfare, fighter jets,
+        elite special forces, powerful tanks, and military
+        technology from around the globe.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#videos">WATCH VIDEOS</a>
+        <a href="#news">LATEST NEWS</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- NEWS -->
+  <section id="news">
+
+    <div class="title">
+      <h2>FIGHTER JET NEWS</h2>
+      <p>Latest military aviation updates</p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <img src="F-22_Raptor.jpg">
+
+        <div class="card-content">
+          <h3>F-22 Raptor</h3>
+
+          <p>
+            The F-22 Raptor remains one of the most advanced
+            stealth fighter jets in the world with unmatched
+            air superiority capabilities.
+          </p>
+
+          <button>READ MORE</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="sukhoi 57.jpg">
+
+        <div class="card-content">
+          <h3>Sukhoi Su-57</h3>
+
+          <p>
+            Russia’s fifth-generation stealth fighter combines
+            agility, advanced avionics, and modern missile systems.
+          </p>
+
+          <button>READ MORE</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="F-35A_flight.jpg">
+
+        <div class="card-content">
+          <h3>F-35 Lightning II</h3>
+
+          <p>
+            The F-35 delivers advanced stealth and network warfare
+            capabilities for modern air combat missions.
+          </p>
+
+          <button>READ MORE</button>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- RANKING -->
+  <section id="ranking">
+
+    <div class="title">
+      <h2>MILITARY RANKING</h2>
+      <p>Top military vehicles in the world</p>
+    </div>
+
+    <div class="ranking">
+
+      <div class="rank-box">
+        <h3>TOP BATTLE TANKS</h3>
+
+        <ol>
+          <li>M1 Abrams</li>
+          <li>Leopard 2</li>
+          <li>T-90</li>
+          <li>Merkava Mk4</li>
+          <li>Challenger 2</li>
+        </ol>
+      </div>
+
+      <div class="rank-box">
+        <h3>TOP FIGHTER JETS</h3>
+
+        <ol>
+          <li>F-22 Raptor</li>
+          <li>F-35 Lightning II</li>
+          <li>Dassault Rafale</li>
+          <li>Eurofighter Typhoon</li>
+          <li>Sukhoi Su-57</li>
+        </ol>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- VIDEOS -->
+  <section class="video-section" id="videos">
+
+    <div class="title">
+      <h2>MILITARY VIDEOS</h2>
+      <p>Latest combat footage and documentaries</p>
+    </div>
+
+    <div class="videos">
+
+      <iframe src="https://www.youtube.com/embed/gI51x2L7rqI?si=Xsai1zTJtykiaK-4"></iframe>
+
+      <iframe src="https://www.youtube.com/embed/udGaSj83ams?si=Yhi3H9mIQhjqlZFN"></iframe>
+
+      <iframe src="https://www.youtube.com/embed/5u2n35oHqEI?si=CStgrrqXAqlRFUME"></iframe>
+
+    </div>
+
+  </section>
+
+  <!-- SPECIAL FORCES -->
+  <section id="forces">
+
+    <div class="title">
+      <h2>SPECIAL FORCES</h2>
+      <p>Elite military units from around the world</p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <img src="navy.jpg">
+
+        <div class="card-content">
+          <h3>Navy SEALs</h3>
+
+          <p>
+            One of the most elite special operations forces
+            specializing in maritime and counter-terror missions.
+          </p>
+
+          <button>EXPLORE</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="sas-iraq.jpg">
+
+        <div class="card-content">
+          <h3>SAS</h3>
+
+          <p>
+            The British SAS is known for high-risk operations,
+            hostage rescue, and covert reconnaissance missions.
+          </p>
+
+          <button>EXPLORE</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="koppasus.jpg">
+
+        <div class="card-content">
+          <h3>Kopassus</h3>
+
+          <p>
+            Indonesia’s elite special forces unit trained for
+            counter-terrorism and strategic military operations.
+          </p>
+
+          <button>EXPLORE</button>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <h2>WARTECH</h2>
+
+    <p>
+      © 2026 Modern Military News Website | Designed For Military Content Creators
+    </p>
+
+  </footer>
+
+</body>
+</html>
